@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hardware Solutions | Cutting Edge Solutions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary-blue: #0056b3;      /* Deep Royal Blue */
+            --secondary-blue: #004494;    /* Darker Blue for Hover */
+            --accent-blue: #4dabf7;       /* Lighter Blue for Accents */
+            --bg-light: #f8fbff;          /* Very Light Blue Tint */
+            --white: #ffffff;
+            --text-dark: #1f2937;
+            --text-grey: #4b5563;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: var(--white);
+        }
+
+        a { text-decoration: none; }
+        ul { list-style: none; }
+
+        /* --- NAVIGATION --- */
+        .navbar {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* --- LOGO STYLING (Kept exactly as requested) --- */
+        .logo img {
+            height: 50px; 
+            width: auto;
+            /* Blue Filter */
+            filter: brightness(0) saturate(100%) invert(16%) sepia(86%) saturate(3665%) hue-rotate(207deg) brightness(89%) contrast(101%);
+        }
+
+        .nav-links a {
+            margin-left: 2rem;
+            font-weight: 600;
+            color: var(--text-grey);
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--primary-blue); }
+
+        .btn-nav {
+            background-color: var(--primary-blue);
+            color: var(--white) !important;
+            padding: 0.5rem 1.2rem;
+            border-radius: 5px;
+        }
+
+        .btn-nav:hover { background-color: var(--secondary-blue); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #003366 100%);
+            color: var(--white);
+            padding: 6rem 5%;
+            text-align: center;
+        }
+
+        .hero h3 {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.8;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2.5rem auto;
+            opacity: 0.9;
+        }
+
+        .btn-cta {
+            background-color: var(--white);
+            color: var(--primary-blue);
+            padding: 1rem 2rem;
+            font-weight: 700;
+            border-radius: 50px;
+            transition: transform 0.2s;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        /* --- MAIN SERVICES SECTION --- */
+        .services-section {
+            padding: 6rem 5%;
+            background-color: var(--bg-light);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+        }
+
+        .section-header p {
+            color: var(--text-grey);
+            font-size: 1.1rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-bottom: 4px solid transparent;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-bottom: 4px solid var(--primary-blue);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .icon-box {
+            width: 70px;
+            height: 70px;
+            background-color: #e3f2fd;
+            color: var(--primary-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .service-card p {
+            color: var(--text-grey);
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .service-details {
+            margin-top: auto; /* Pushes list to bottom */
+        }
+
+        .service-details li {
+            font-size: 0.95rem;
+            margin-bottom: 0.8rem;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+        }
+
+        .service-details li i {
+            color: var(--primary-blue);
+            margin-right: 10px;
+            font-size: 0.9rem;
+        }
+
+        /* --- WHY US / METRICS SECTION --- */
+        .why-us {
+            padding: 6rem 5%;
+            background-color: var(--white);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .why-text {
+            flex: 1;
+            min-width: 300px;
+            padding-right: 3rem;
+        }
+
+        .why-text h2 {
+            font-size: 2.5rem;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .why-text p {
+            color: var(--text-grey);
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .metrics-grid {
+            flex: 1;
+            min-width: 300px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .metric-card {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            padding: 2.5rem 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0, 86, 179, 0.2);
+        }
+
+        .metric-card h3 { font-size: 2.5rem; font-weight: 800; margin-bottom: 0.5rem; }
+        .metric-card span { font-size: 0.95rem; opacity: 0.9; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #002a52; /* Very Dark Blue */
+            color: var(--white);
+            padding: 4rem 5%;
+            text-align: center;
+        }
+
+        /* Footer Logo Specific: Make it White */
+        footer .logo img {
+            filter: brightness(0) invert(1);
+        }
+
+        .footer-links {
+            margin: 2rem 0;
+        }
+
+        .footer-links a {
+            color: #bdc3c7;
+            margin: 0 15px;
+            transition: color 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .footer-links a:hover { color: var(--white); }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .navbar { flex-direction: column; gap: 1rem; padding: 1rem; }
+            .nav-links a { margin: 0 10px; }
+            .hero h1 { font-size: 2.2rem; }
+            .why-us { flex-direction: column; gap: 4rem; }
+            .why-text { padding-right: 0; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <img src="https://i.ibb.co/MxM2jmWY/creative.png" alt="Cutting Edge Solutions Logo">
+        </div>
+        <div class="nav-links">
+            <a href="https://wa.me/2348034176512" class="btn-nav">DROP A MESSAGE</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h3>CUTTING EDGE SOLUTIONS - HARDWARE DIVISION</h3>
+        <h1>Build the Backbone of Your Business</h1>
+        <p>Reliable infrastructure is the foundation of success. We source, install, and maintain the high-performance hardware that keeps your business running 24/7.</p>
+        <a href="https://wa.me/2348034176512" class="btn-cta">Consult an Engineer</a>
+    </header>
+
+    <section id="services" class="services-section">
+        <div class="section-header">
+            <h2>Physical Infrastructure</h2>
+            <p>We provide enterprise-grade equipment and expert installation services.</p>
+        </div>
+
+        <div class="services-grid">
+            
+            <div class="service-card">
+                <div class="icon-box"><i class="fa-solid fa-server"></i></div>
+                <h3>Procurement</h3>
+                <p>Stop guessing with compatibility. We source authentic, high-performance workstations and servers directly from top-tier manufacturers tailored to your budget.</p>
+                <ul class="service-details">
+                    <li><i class="fa-solid fa-circle-check"></i> Authentic OEMs (Dell, HP, Cisco)</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Bulk Purchasing & Logistics</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Warranty Management</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Custom Server Configurations</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <div class="icon-box"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                <h3>Maintenance</h3>
+                <p>Downtime is expensive. Our proactive maintenance plans ensure your hardware stays cool, clean, and fully operational, extending the lifespan of your assets.</p>
+                <ul class="service-details">
+                    <li><i class="fa-solid fa-circle-check"></i> Routine System Health Checks</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Hardware Troubleshooting & Repair</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Thermal Paste & Dust Cleaning</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Component Upgrades (RAM/SSD)</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <div class="icon-box"><i class="fa-solid fa-network-wired"></i></div>
+                <h3>Networking</h3>
+                <p>Speed and stability start with the cabling. We design and install structured network systems that ensure seamless connectivity across your entire office.</p>
+                <ul class="service-details">
+                    <li><i class="fa-solid fa-circle-check"></i> Structured Cabling (Cat6/Fiber)</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Server Room Design & Cable Mgmt</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Router & Switch Configuration</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Enterprise Wi-Fi Deployment</li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="why-us" class="why-us">
+        <div class="why-text">
+            <h2>Why Trust Us With Your Hardware?</h2>
+            <p><strong>We don't just sell boxes; we sell reliability.</strong> Hardware failure can cripple a business. That's why we prioritize stress-tested equipment and precise installation standards.</p>
+            <p>From the moment we spec your machines to the final cable tie in your server room, our engineers ensure your physical infrastructure is neat, documented, and built to last.</p>
+            <p style="color: var(--primary-blue); font-weight: bold;"><i class="fa-solid fa-arrow-right"></i> Future-proof setups that scale with you.</p>
+        </div>
+        
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <h3>100%</h3>
+                <span>Authentic Parts</span>
+            </div>
+            <div class="metric-card">
+                <h3>5+</h3>
+                <span>Years Avg. Lifespan</span>
+            </div>
+            <div class="metric-card">
+                <h3>24/7</h3>
+                <span>Emergency Support</span>
+            </div>
+            <div class="metric-card">
+                <h3>500+</h3>
+                <span>Workstations Setup</span>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="logo" style="justify-content: center; margin-bottom: 1rem;">
+             <img src="https://i.ibb.co/MxM2jmWY/creative.png" alt="Cutting Edge Solutions Logo">
+        </div>
+        <p>Ready to upgrade your infrastructure? Let's talk.</p>
+        <div class="footer-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Warranty Terms</a>
+            <a href="#">Support</a>
+        </div>
+        <p style="font-size: 0.8rem; opacity: 0.6;">&copy; 2026 Cutting Edge Solutions - Hardware Division. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
